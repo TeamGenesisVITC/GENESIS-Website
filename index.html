@@ -1,98 +1,93 @@
-<!DOCTYPE html>
+<!doctype html>
 <html lang="en">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <!--
-      Title, description, robots, canonical, og:* and twitter:* below are the defaults for "/".
-      At build time scripts/prerender-routes.mjs rewrites them for every route listed in
-      src/routes/meta.js (and for 404.html), so keep these tags and their attribute order.
-    -->
-    <title>Team Genesis | Humanoid Robotics Team of VIT Chennai</title>
-    <meta name="theme-color" content="#F7F7F8" />
-    <meta name="description" content="Team Genesis is the student humanoid robotics team of VIT Chennai, designing and building bipedal humanoid robots across mechanical, electrical, and software and AI disciplines." />
-    <meta name="robots" content="index, follow, max-image-preview:large" />
-    <link rel="canonical" href="https://www.teamgenesisvitc.in/" />
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="theme-color" content="#0D0520">
+<link rel="icon" href="/favicon.ico" sizes="any">
+<link rel="icon" type="image/png" href="/favicon.png">
+<link rel="apple-touch-icon" href="/apple-touch-icon.png">
+<title>Team Genesis</title>
+<meta name="description" content="Team Genesis is a student-led humanoid robotics team at VIT Chennai, building RKP for RoboCup@Home 2027 and the Genesis line follower.">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@100..125,500..800&display=swap">
+</head>
+<body>
+<canvas id="gl" aria-hidden="true"></canvas>
 
-    <!-- "js" on <html> before the first paint: the prerendered landing page shows a static
-      layout of its scroll-driven sections when JavaScript is off (GenesisLanding.css). -->
-    <script>document.documentElement.classList.add('js')</script>
+<nav aria-label="Main">
+  <a class="brand" href="#hero"><img src="assets/genesis-logo-80.png" alt="" width="28" height="28"><b>Team Genesis</b></a>
+  <div class="links"><a href="#rkp">RKP</a><a href="#lfr">LFR</a><a href="#team">Team</a><a class="cta" href="#partner">Partner</a></div>
+</nav>
 
-    <!--
-      Fonts: the @font-face rules live in src/styles/fonts.css (no render-blocking font
-      stylesheets). The font files come from these two hosts; preconnect with crossorigin, as
-      font requests are always CORS.
-    -->
-    <link rel="preconnect" href="https://cdn.fontshare.com" crossorigin />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <!--
-      Cabinet Grotesk 900: the hero headline on "/" (the largest text on the first screen).
-      Same URL as its @font-face rule in src/styles/fonts.css; keep the two in sync.
-      data-home-only: removed from every other route's HTML at build time.
-    -->
-    <link rel="preload" href="https://cdn.fontshare.com/wf/54BYDK52GK4J6SPDN2E656FIZHUETKL3/ACYE4XDNEUAHIOQEOGPYPDVAVDI5P67Q/TZVUWRP4UW5PEJWBLXHG5VVGPODI2WLC.woff2" as="font" type="font/woff2" crossorigin data-home-only />
+<main>
+  <section class="beat" id="hero">
+    <div class="intro">
+      <h1 class="title rv"><span>We are Team Genesis</span></h1>
+    </div>
+  </section>
 
-    <!-- Open Graph -->
-    <meta property="og:type" content="website" />
-    <meta property="og:site_name" content="Team Genesis" />
-    <meta property="og:title" content="Team Genesis | Humanoid Robotics Team of VIT Chennai" />
-    <meta property="og:description" content="Student humanoid robotics team of VIT Chennai, designing and building bipedal humanoid robots." />
-    <meta property="og:url" content="https://www.teamgenesisvitc.in/" />
-    <meta property="og:image" content="https://www.teamgenesisvitc.in/og-image.jpg" />
-    <meta property="og:image:width" content="1200" />
-    <meta property="og:image:height" content="630" />
-    <meta property="og:image:alt" content="Team Genesis humanoid robot" />
-    <meta property="og:locale" content="en_IN" />
+  <section class="beat" id="b-wall">
+    <h2 class="sr">We are not only building the next generation of humanoid robots.</h2>
+  </section>
 
-    <!-- Twitter -->
-    <meta name="twitter:card" content="summary_large_image" />
-    <meta name="twitter:title" content="Team Genesis | Humanoid Robotics Team of VIT Chennai" />
-    <meta name="twitter:description" content="Student humanoid robotics team of VIT Chennai, designing and building bipedal humanoid robots." />
-    <meta name="twitter:image" content="https://www.teamgenesisvitc.in/og-image.jpg" />
+  <section class="beat" id="b-line2">
+    <p class="hl rv" id="line2"><span>But the next generation of engineers, builders and founders.</span></p>
+  </section>
 
-    <!-- Structured data -->
-    <script type="application/ld+json">
-      {
-        "@context": "https://schema.org",
-        "@type": "Organization",
-        "name": "Team Genesis",
-        "alternateName": "Team Genesis VIT Chennai",
-        "url": "https://www.teamgenesisvitc.in/",
-        "logo": "https://www.teamgenesisvitc.in/genesis-logo.png",
-        "description": "Student humanoid robotics team of VIT Chennai.",
-        "email": "genesis.vitc@gmail.com",
-        "parentOrganization": {
-          "@type": "CollegeOrUniversity",
-          "name": "Vellore Institute of Technology, Chennai"
-        },
-        "sameAs": [
-          "https://www.linkedin.com/company/genesisvitc",
-          "https://www.instagram.com/genesis.vitc",
-          "https://github.com/TeamGenesisVITC"
-        ]
-      }
-    </script>
+  <section class="beat r" id="rkp">
+    <div class="card">
+      <p class="eyebrow rv"><span>RKP</span></p>
+      <h2 class="hl rv"><span>A low-cost humanoid, built for RoboCup@Home 2027.</span></h2>
+      <p class="rv"><span>A service robot for manipulation, navigation and household tasks, driven by a vision-language-action model. It carries a RealSense D435 depth camera and two SO-101 arms on a mobile base.</span></p>
+    </div>
+  </section>
 
-    <!-- Favicons and manifest -->
-    <link rel="icon" type="image/png" href="/favicon.png" />
-    <link rel="shortcut icon" href="/favicon.ico" />
-    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
-    <link rel="manifest" href="/manifest.json" />
-  </head>
-  <body>
-    <noscript>
-      <h1>Team Genesis</h1>
-      <p>Team Genesis is the student humanoid robotics team of VIT Chennai, designing and building bipedal humanoid robots across mechanical, electrical, and software and AI disciplines.</p>
-      <ul>
-        <li><a href="/team/mechanical">Mechanical and Design</a></li>
-        <li><a href="/team/electrical">Electrical and Control Systems</a></li>
-        <li><a href="/team/software">Software and AI</a></li>
-        <li><a href="/team/leads">Leads</a></li>
+  <section class="beat light" id="lfr">
+    <div class="card">
+      <p class="eyebrow rv"><span>Genesis LFR</span></p>
+      <h2 class="hl rv"><span>Ultra-high-speed line following.</span></h2>
+      <p class="rv"><span>A 16-channel IR array, N20 gear motors with encoders and a board we laid out ourselves. Racing at IIT Bombay Meshmerize and IIT Madras Shaastra.</span></p>
+    </div>
+  </section>
+
+  <section class="beat" id="team">
+    <div class="card">
+      <p class="eyebrow rv"><span>The team</span></p>
+      <h2 class="hl rv"><span>50+ student engineers across three disciplines.</span></h2>
+      <p class="rv"><span>An independent team of engineering students at VIT Chennai. Every part of both robots is designed, built and programmed by students.</span></p>
+    </div>
+    <p class="tl"><b>12</b>Mechanical</p><p class="tl"><b>10</b>Electrical</p><p class="tl"><b>12</b>Software</p>
+  </section>
+
+  <section class="beat" id="photos" aria-labelledby="ph-h">
+    <h2 class="hl rv" id="ph-h">The people behind the robots.</h2>
+    <div class="gallery rv">
+      <figure class="g1"><img src="photos/team-rkp.webp" width="1100" height="825" loading="lazy" decoding="async" alt="Eight team members gathered around RKP in the lab"><figcaption>The team with RKP v1</figcaption></figure>
+      <figure class="g2"><img src="photos/rkp-assamese.webp" width="825" height="1100" loading="lazy" decoding="async" alt="RKP dressed in a printed shirt and a white and red gamosa at an expo booth"><figcaption>RKP v1 in traditional Assamese clothing</figcaption></figure>
+      <figure class="g3"><img src="photos/assembly.webp" width="1100" height="794" loading="lazy" decoding="async" alt="Four team members holding power tools around the bare frame of the first prototype"><figcaption>Assembling the first prototype</figcaption></figure>
+      <figure class="g4"><img src="photos/meshmerize.webp" width="1100" height="432" loading="lazy" decoding="async" alt="Ten team members standing together outdoors on a college campus"><figcaption>At Rajalakshmi college for the Meshmerize zonals</figcaption></figure>
+    </div>
+  </section>
+
+  <section class="beat" id="partner">
+    <div class="card">
+      <h2 class="hl rv"><span>Partner with Team Genesis.</span></h2>
+      <ul class="offers rv">
+        <li><b>Sponsor a build</b><i>Prototype sponsorship with your name on the chassis and regular technical reports.</i></li>
+        <li><b>Test your components</b><i>Put your parts on our platforms and get benchmark results back.</i></li>
+        <li><b>Meet our engineers first</b><i>Early access to graduating engineers for internships and roles.</i></li>
       </ul>
-      <p>Contact: <a href="mailto:genesis.vitc@gmail.com">genesis.vitc@gmail.com</a></p>
-      <p>You need to enable JavaScript to view the full site.</p>
-    </noscript>
-    <div id="root"></div>
-    <script type="module" src="/src/main.jsx"></script>
-  </body>
+      <div class="act rv">
+        <a class="btn" href="mailto:genesis.vitc@gmail.com?subject=Sponsor%20dossier">Request the sponsor dossier</a>
+        <button class="btn ghost" id="copy" type="button">Copy email</button>
+      </div>
+      <p class="rv"><span class="mail" id="mail">genesis.vitc@gmail.com</span></p>
+    </div>
+    <p class="foot"><span class="addr">Team Genesis, Vellore Institute of Technology, Chennai</span><span><a href="https://www.linkedin.com/company/genesisvitc">LinkedIn</a><a href="https://github.com/TeamGenesisVITC">GitHub</a><a href="https://www.instagram.com/genesis.vitc">Instagram</a></span></p>
+  </section>
+</main>
+
+<script type="module" src="/src/main.js"></script>
+</body>
 </html>

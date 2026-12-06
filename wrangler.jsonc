@@ -1,53 +1,13 @@
-// Cloudflare Worker + static assets configuration for the Team Genesis website.
-// Docs: https://developers.cloudflare.com/workers/static-assets/
-//
-// Used by the Cloudflare Vite plugin (vite.config.mjs). `vite build` writes the final config to
-// dist/genesis_website/wrangler.json (with assets.directory pointing at dist/client), and
-// `wrangler deploy` / `wrangler dev` pick that up automatically via .wrangler/deploy/config.json.
-// Run `npm run build` before any wrangler command.
+// Static assets on Cloudflare Workers. Run `npm run build` first; `wrangler deploy` uploads dist/.
+// Custom domains (teamgenesisvitc.in, www) are attached to this Worker in the dashboard.
 {
   "$schema": "./node_modules/wrangler/config-schema.json",
   "name": "genesis-website",
-  "main": "./worker/index.js",
   "compatibility_date": "2026-10-09",
-
-  "observability": {
-    "enabled": true
-  },
-
-  // Preview builds (Workers Builds, every branch other than main) run `npx wrangler preview`,
-  // which refuses to run without a "previews" block. Empty: Previews use the top-level settings
-  // above and below (there are no bindings that would need preview-only resources).
-  // https://developers.cloudflare.com/workers/previews/configuration/
   "previews": {},
-
-  // Custom domains: teamgenesisvitc.in and www.teamgenesisvitc.in are attached to this Worker in
-  // the dashboard (Worker > Settings > Domains & Routes), not here, so deploys need no zone
-  // permissions. To manage them from this file instead (the build token then needs Workers
-  // Routes edit permission on the zone), uncomment:
-  // "routes": [
-  //   { "pattern": "teamgenesisvitc.in", "custom_domain": true },
-  //   { "pattern": "www.teamgenesisvitc.in", "custom_domain": true }
-  // ],
-
   "assets": {
-    // No "directory": the Vite plugin sets it to the client build output (dist/client).
-    "binding": "ASSETS",
-
-    // Route HTML is generated as flat files (robo-hi.html, team/leads.html, ...) by
-    // scripts/prerender-routes.mjs. With auto-trailing-slash:
-    //   /team/leads       -> 200 team/leads.html   (canonical, as in public/sitemap.xml)
-    //   /team/leads/      -> 307 /team/leads
-    //   /team/leads.html  -> 307 /team/leads
-    //   /                 -> 200 index.html
+    "directory": "./dist",
     "html_handling": "auto-trailing-slash",
-
-    // Anything that is not a file gets the nearest 404.html with HTTP 404. 404.html boots the
-    // SPA, so React Router renders its NotFound route; it carries robots "noindex".
-    // (Do not switch to "single-page-application": unknown URLs would return 200 + index.html.)
-    "not_found_handling": "404-page",
-
-    // Only /api/* invokes the Worker first; everything else is served straight from assets.
-    "run_worker_first": ["/api/*"]
+    "not_found_handling": "single-page-application"
   }
 }

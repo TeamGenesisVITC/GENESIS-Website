@@ -1,12 +1,4 @@
 node_modules
-
-# Vite build output (client in dist/client, Worker in dist/genesis_website)
 dist/
-
-# Wrangler / Cloudflare local state and secrets
 .wrangler/
 .dev.vars*
-!.dev.vars.example
-
-# ESLint cache
-.eslintcache
